@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rockingham Brewery — Feasibility Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --amber:   #D4782A;
+    --amber-lt:#F0A84B;
+    --stout:   #1A0F08;
+    --foam:    #F9F4EC;
+    --malt:    #8B5E3C;
+    --hop:     #4A6741;
+    --slate:   #3A3530;
+    --mid:     #7A6E66;
+    --rule:    #D6C8B8;
+    --danger:  #C04040;
+    --safe:    #3E7C5B;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--foam);
+    color: var(--slate);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--stout);
+    color: var(--foam);
+    padding: 72px 48px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 80% 50%, rgba(212,120,42,0.18) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 20px;
+    max-width: 700px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--amber-lt);
+  }
+  .hero-sub {
+    font-size: 16px;
+    color: #C4B9AE;
+    max-width: 520px;
+    margin-bottom: 36px;
+    font-weight: 300;
+  }
+  .hero-badges {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 6px 14px;
+    border: 1px solid rgba(240,168,75,0.4);
+    border-radius: 2px;
+    color: var(--amber-lt);
+    text-transform: uppercase;
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1060px; margin: 0 auto; padding: 0 32px; }
+
+  section { padding: 56px 0; border-bottom: 1px solid var(--rule); }
+  section:last-child { border-bottom: none; }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 28px;
+    color: var(--stout);
+  }
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--stout);
+  }
+  p { margin-bottom: 14px; color: var(--slate); }
+
+  /* ── VERDICT STRIP ── */
+  .verdict {
+    background: var(--stout);
+    color: var(--foam);
+    padding: 32px 48px;
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .verdict-score {
+    flex-shrink: 0;
+    text-align: center;
+  }
+  .verdict-score .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: var(--amber-lt);
+    line-height: 1;
+  }
+  .verdict-score .label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--mid);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .verdict-text h3 {
+    color: var(--amber-lt);
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+  .verdict-text p { color: #C4B9AE; margin: 0; font-size: 14px; max-width: 580px; }
+
+  /* ── COST TABLE ── */
+  .cost-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .cost-cell {
+    background: white;
+    padding: 20px 22px;
+  }
+  .cost-cell .cost-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 6px;
+  }
+  .cost-cell .cost-range {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--stout);
+  }
+  .cost-cell .cost-note {
+    font-size: 12px;
+    color: var(--mid);
+    margin-top: 4px;
+  }
+  .cost-total {
+    background: var(--stout) !important;
+  }
+  .cost-total .cost-label { color: var(--amber); }
+  .cost-total .cost-range { color: var(--amber-lt); }
+  .cost-total .cost-note { color: #C4B9AE; }
+
+  /* ── LICENSING TABLE ── */
+  .licence-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .licence-table th {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 2px solid var(--rule);
+    background: white;
+  }
+  .licence-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+    background: white;
+  }
+  .licence-table tr:hover td { background: #FDF9F4; }
+  .licence-table td:first-child { font-weight: 600; color: var(--stout); }
+  .licence-table td.mono {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--malt);
+  }
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .tag-req { background: #FDECEA; color: var(--danger); }
+  .tag-rec { background: #EAF3EE; color: var(--safe); }
+  .tag-fed { background: #EEF0F8; color: #4A5A8A; }
+  .tag-wa  { background: #FFF5EA; color: var(--malt); }
+  .tag-cou { background: #F0F4EE; color: var(--hop); }
+
+  /* ── LEAN CANVAS ── */
+  .canvas-grid {
+    display: grid;
+    grid-template-areas:
+      "problem solution metrics advantage"
+      "problem channels channels advantage"
+      "segments coststr revchan segments";
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 2px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+    font-size: 13px;
+  }
+  .canvas-cell {
+    background: white;
+    padding: 18px 16px;
+  }
+  .canvas-cell .canvas-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .canvas-cell ul {
+    padding-left: 14px;
+    color: var(--slate);
+    line-height: 1.55;
+  }
+  .canvas-cell ul li { margin-bottom: 5px; }
+  .c-problem  { grid-area: problem;   background: #FFFBF6; }
+  .c-solution { grid-area: solution;  }
+  .c-metrics  { grid-area: metrics;   }
+  .c-advantage{ grid-area: advantage; background: #F6FBF8; }
+  .c-channels { grid-area: channels;  }
+  .c-segments { grid-area: segments;  background: #F6F8FB; }
+  .c-coststr  { grid-area: coststr;   background: #FFF4F4; }
+  .c-revchan  { grid-area: revchan;   background: #F4FFF8; }
+
+  /* ── SWOT ── */
+  .swot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .swot-cell {
+    background: white;
+    padding: 24px 22px;
+    font-size: 13.5px;
+  }
+  .swot-cell .swot-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .swot-dot {
+    width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+  }
+  .swot-cell ul { padding-left: 16px; line-height: 1.6; }
+  .swot-cell ul li { margin-bottom: 7px; }
+  .s-str { } .s-str .swot-dot { background: var(--hop); }
+  .s-wk  { } .s-wk  .swot-dot { background: var(--danger); }
+  .s-opp { background: #F9FFFB; } .s-opp .swot-dot { background: var(--safe); }
+  .s-thr { background: #FFFAF9; } .s-thr .swot-dot { background: var(--malt); }
+
+  /* ── P&L ESTIMATES ── */
+  .pnl-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 14px;
+  }
+  .pnl-row:last-child { border-bottom: none; }
+  .pnl-label { color: var(--slate); }
+  .pnl-value { font-family: 'Space Mono', monospace; font-size: 13px; }
+  .pnl-pos  { color: var(--safe); }
+  .pnl-neg  { color: var(--danger); }
+  .pnl-neutral { color: var(--malt); }
+  .pnl-header {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid);
+    padding: 8px 0 4px;
+    border-bottom: 2px solid var(--rule);
+    margin-bottom: 4px;
+  }
+  .pnl-section { background: white; border-radius: 4px; border: 1px solid var(--rule); padding: 20px 22px; }
+  .pnl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 0;
+    width: 2px;
+    background: var(--rule);
+  }
+  .tl-item { position: relative; margin-bottom: 28px; }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid var(--foam);
+    box-shadow: 0 0 0 2px var(--amber);
+  }
+  .tl-item .tl-month {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--amber);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .tl-item h4 { font-size: 15px; font-weight: 600; color: var(--stout); margin-bottom: 4px; }
+  .tl-item p  { font-size: 13px; color: var(--mid); margin: 0; }
+
+  /* ── FOOTER ── */
+  .report-footer {
+    background: var(--stout);
+    color: #7A6E66;
+    text-align: center;
+    padding: 24px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+  .report-footer strong { color: var(--amber); }
+
+  @media (max-width: 720px) {
+    .hero { padding: 48px 24px 40px; }
+    .container { padding: 0 20px; }
+    .canvas-grid { grid-template-areas: none; grid-template-columns: 1fr; }
+    .canvas-cell { grid-area: auto !important; }
+    .swot-grid { grid-template-columns: 1fr; }
+    .pnl-grid  { grid-template-columns: 1fr; }
+    .verdict   { padding: 28px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-eyebrow">Confidential · Feasibility Report · June 2026</div>
+  <h1>Opening a Brewery<br>in <em>Rockingham, WA</em></h1>
+  <p class="hero-sub">A friends-and-founders deep dive into licensing, startup costs, financial projections, and market opportunity for a taproom-led craft brewery in the City of Rockingham.</p>
+  <div class="hero-badges">
+    <span class="badge">Taproom + Microbrewery</span>
+    <span class="badge">WA Licensing</span>
+    <span class="badge">500–1000L Scale</span>
+    <span class="badge">AUD Estimates</span>
+  </div>
+</header>
+
+<!-- VERDICT -->
+<div class="verdict">
+  <div class="verdict-score">
+    <div class="num">7/10</div>
+    <div class="label">Feasibility</div>
+  </div>
+  <div class="verdict-text">
+    <h3>Conditionally Viable — Strong Opportunity, Real Risks</h3>
+    <p>Rockingham's population is growing, craft beer culture in Perth's south has genuine white space, and the taproom model is the industry's most resilient revenue stream. The risks are substantial capital requirements (~$400–700K all-in), WA's extended licensing timeline, a very competitive Perth craft scene pulling spend northward, and the operational complexity of building a hospitality business with friends. Proceed — but with a detailed business plan, a clear equity/governance agreement, and a well-capitalised runway of at least 18 months.</p>
+  </div>
+</div>
+
+<!-- MARKET CONTEXT -->
+<section>
+  <div class="container">
+    <div class="section-label">01 — Market Context</div>
+    <h2>The Local Opportunity</h2>
+    <p>The nearest brewery to Rockingham proper is <strong>Mash Brewhouse</strong> in Mandurah (~35 min south) and a cluster of well-regarded breweries in Jandakot/Myaree (~25 min north). The city of Rockingham has no resident craft brewery of its own — a gap in a local government area with over <strong>145,000 people</strong> and steady residential growth. The Rockingham coastal strip (Port Kennedy, Warnbro, Secret Harbour) skews families and tradies: exactly the demographic that has fuelled taproom culture elsewhere.</p>
+    <p>Australia's craft brewing industry is maturing but not saturated at the local level. The taproom model — selling direct-to-consumer with 60–70% gross margins on pints — is consistently the most profitable structure for small operators. The US market's 2024 data confirms this: taproom brewery numbers grew even while distributed-production closures increased. Locally brewed, locally consumed is the playbook.</p>
+    <p><strong>Competitive landscape:</strong> Mash Brewery (Mandurah), King Road Brewing (Buckingham), Gage Roads, Billabong Brewing, Three Rivers Brewing are all within a realistic drive. None are in the Rockingham urban footprint. A well-located taproom in the heart of Rockingham — near the foreshore or industrial precinct — would be the only one of its kind.</p>
+  </div>
+</section>
+
+<!-- STARTUP COSTS -->
+<section>
+  <div class="container">
+    <div class="section-label">02 — Capital Required</div>
+    <h2>Startup Cost Estimates (AUD)</h2>
+    <p>Based on published Australian brewery build data and WA-specific benchmarks. These are <em>realistic mid-range estimates</em> for a taproom-focused microbrewery at 500–1000L batch scale. Fit-out quality and whether you lease vs. buy premises makes a very large difference.</p>
+
+    <div class="cost-grid" style="margin-bottom:28px;">
+      <div class="cost-cell">
+        <div class="cost-label">Premises Fit-Out</div>
+        <div class="cost-range">$150–280K</div>
+        <div class="cost-note">Waterproofing, drainage, bar, coolroom, toilets, electrical upgrades</div>
+      </div>
+      <div class="cost-cell">
+        <div class="cost-label">Brewing Equipment</div>
+        <div class="cost-range">$120–180K</div>
+        <div class="cost-note">500L = ~$120K, 1000L = ~$180K complete system with unitanks</div>
+      </div>
+      <div class="cost-cell">
+        <div class="cost-label">Packaging / Cold Chain</div>
+        <div class="cost-range">$20–50K</div>
+        <div class="cost-note">Keg fills, canning line (lease option available), coldroom</div>
+      </div>
+      <div class="cost-cell">
+        <div class="cost-label">Licensing & Permits</div>
+        <div class="cost-range">$15–30K</div>
+        <div class="cost-note">WA Producer's licence, ATO excise, council DA, food licence, legal</div>
+      </div>
+      <div class="cost-cell">
+        <div class="cost-label">Working Capital</div>
+        <div class="cost-range">$60–100K</div>
+        <div class="cost-note">12–18 months ingredients, wages, rent, insurance pre-profitability</div>
+      </div>
+      <div class="cost-cell">
+        <div class="cost-label">Branding &amp; Launch</div>
+        <div class="cost-range">$15–25K</div>
+        <div class="cost-note">Brand identity, website, signage, launch marketing</div>
+      </div>
+      <div class="cost-total cost-cell">
+        <div class="cost-label">Total Estimated Range</div>
+        <div class="cost-range">$380–665K</div>
+        <div class="cost-note">Plan for the mid-to-high end. Lean builds are possible with used equipment (~20–30% saving) and phased expansion.</div>
+      </div>
+    </div>
+
+    <p><strong>Funding pathways:</strong> Typical structures are owner equity (30–40%) + secured commercial loan + equipment lease for the brewing kit. With 3 co-founders, each contributing $60–80K equity (~$180–240K total) alongside a $200–300K business loan, the model is achievable. Some state/local grants exist for regional food and beverage manufacturing — worth checking with the City of Rockingham and Invest &amp; Trade WA.</p>
+  </div>
+</section>
+
+<!-- LICENSING -->
+<section>
+  <div class="container">
+    <div class="section-label">03 — Licensing Roadmap</div>
+    <h2>What You Need &amp; When</h2>
+    <p>Licensing operates across three tiers. Allow <strong>12–18 months</strong> from first application to doors open. Engage a WA liquor licensing consultant — it is cost-effective given the time savings.</p>
+
+    <table class="licence-table">
+      <thead>
+        <tr>
+          <th>Licence / Permit</th>
+          <th>Issued By</th>
+          <th>Tier</th>
+          <th>Est. Cost</th>
+          <th>Timeline</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>ABN &amp; Business Registration</td>
+          <td>ASIC / ATO</td>
+          <td><span class="tag tag-fed">Federal</span></td>
+          <td class="mono">~$50</td>
+          <td class="mono">1–2 days</td>
+          <td>Company structure recommended for liability protection</td>
+        </tr>
+        <tr>
+          <td>Excise Manufacturer Licence</td>
+          <td>ATO</td>
+          <td><span class="tag tag-fed">Federal</span></td>
+          <td class="mono">Free</td>
+          <td class="mono">4–8 weeks</td>
+          <td>Mandatory before producing any beer. Bond may be required (~$10K security). Current rate: ~$62.56/LAL for packaged beer &gt;3.5% ABV</td>
+        </tr>
+        <tr>
+          <td>GST Registration</td>
+          <td>ATO</td>
+          <td><span class="tag tag-fed">Federal</span></td>
+          <td class="mono">Free</td>
+          <td class="mono">1–2 days</td>
+          <td>Mandatory for alcohol businesses</td>
+        </tr>
+        <tr>
+          <td>Beer Labelling (FSANZ)</td>
+          <td>FSANZ</td>
+          <td><span class="tag tag-fed">Federal</span></td>
+          <td class="mono">$500–2K</td>
+          <td class="mono">Ongoing</td>
+          <td>Each new product line requires label compliance. Use a specialist.</td>
+        </tr>
+        <tr>
+          <td>Producer's Licence (Liquor)</td>
+          <td>DLGSC / LGIRS WA</td>
+          <td><span class="tag tag-wa">State — WA</span></td>
+          <td class="mono">$385 app + $175/director</td>
+          <td class="mono">3–6 months</td>
+          <td>Mandatory for WA production &amp; wholesale. Key licence for the business. Managers require RSA + additional training under Liquor Control Regulations 2018.</td>
+        </tr>
+        <tr>
+          <td>Extended Trading Permit (taproom hours)</td>
+          <td>DLGSC / LGIRS WA</td>
+          <td><span class="tag tag-wa">State — WA</span></td>
+          <td class="mono">Variable</td>
+          <td class="mono">Concurrent</td>
+          <td>Required if trading beyond standard hours or allowing on-premises consumption</td>
+        </tr>
+        <tr>
+          <td>Development Approval (DA)</td>
+          <td>City of Rockingham</td>
+          <td><span class="tag tag-cou">Council</span></td>
+          <td class="mono">$1,500–5K</td>
+          <td class="mono">2–4 months</td>
+          <td>Zoning must permit light industrial + hospitality. Obtain a pre-DA meeting first. Requires planning, building, and fire compliance.</td>
+        </tr>
+        <tr>
+          <td>Food Business Registration</td>
+          <td>City of Rockingham EHO</td>
+          <td><span class="tag tag-cou">Council</span></td>
+          <td class="mono">~$300–600 p.a.</td>
+          <td class="mono">1–2 months</td>
+          <td>Required for grain/ingredient handling. Pest management plan needed.</td>
+        </tr>
+        <tr>
+          <td>Occupancy Permit &amp; Building Certificate</td>
+          <td>City of Rockingham</td>
+          <td><span class="tag tag-cou">Council</span></td>
+          <td class="mono">Part of fit-out</td>
+          <td class="mono">On fit-out completion</td>
+          <td>Fire, electrical, accessibility signoff. Required before opening.</td>
+        </tr>
+        <tr>
+          <td>Public Liability Insurance</td>
+          <td>Commercial insurer</td>
+          <td><span class="tag tag-rec">Recommended</span></td>
+          <td class="mono">$3–6K p.a.</td>
+          <td class="mono">Immediate</td>
+          <td>Brewery-specific policy. Also consider product liability, equipment, business interruption.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:20px; font-size:13px; color: var(--mid);">⚠ The ATO's Draft Excise Determination (ED 2024/D2) — which narrows the definition of "beer" for excise purposes — was expected to be finalised by December 2025. Verify current status with an excise specialist before committing to any flavoured or adjunct styles that may attract higher duty rates (~$66/LAL vs ~$62/LAL for conforming beer).</p>
+  </div>
+</section>
+
+<!-- LEAN CANVAS -->
+<section>
+  <div class="container">
+    <div class="section-label">04 — Business Model</div>
+    <h2>Lean Canvas</h2>
+    <p style="margin-bottom:24px;">One-page business model for a Rockingham taproom brewery with production capacity of 500–1000L per batch.</p>
+
+    <div class="canvas-grid">
+      <div class="canvas-cell c-problem">
+        <div class="canvas-title">Problem</div>
+        <ul>
+          <li>No craft brewery taproom within Rockingham city limits</li>
+          <li>Residents drive 25–35 min for quality craft beer experience</li>
+          <li>Limited quality local gathering spaces for 25–45 demographic</li>
+          <li>Generic pub dominates — no community anchor for beer culture</li>
+        </ul>
+      </div>
+      <div class="canvas-cell c-solution">
+        <div class="canvas-title">Solution</div>
+        <ul>
+          <li>Taproom-first brewery with rotating small-batch taps</li>
+          <li>Accessible to Rockingham locals — no drive required</li>
+          <li>Community-oriented space: trivia, live music, food truck partnerships</li>
+          <li>Transparent brewing — visible production area builds trust &amp; experience</li>
+        </ul>
+      </div>
+      <div class="canvas-cell c-metrics">
+        <div class="canvas-title">Key Metrics</div>
+        <ul>
+          <li>Kegs/litres brewed per month</li>
+          <li>Taproom revenue per patron</li>
+          <li>Monthly footfall &amp; repeat visit rate</li>
+          <li>Wholesale accounts (kegs to local pubs)</li>
+          <li>Cost per litre of alcohol</li>
+          <li>Break-even month target</li>
+        </ul>
+      </div>
+      <div class="canvas-cell c-advantage">
+        <div class="canvas-title">Unique Advantage</div>
+        <ul>
+          <li>Only local craft brewery in Rockingham — genuine first-mover position</li>
+          <li>Founders known in the community — authentic local story</li>
+          <li>Proximity to coastal lifestyle &amp; growing residential catchment</li>
+          <li>Small batch = experimental &amp; seasonal variety impossible for macros</li>
+        </ul>
+      </div>
+      <div class="canvas-cell c-channels">
+        <div class="canvas-title">Channels</div>
+        <ul>
+          <li><strong>Taproom:</strong> on-premise pints, paddles, growler fills</li>
+          <li><strong>Wholesale:</strong> kegs to local pubs, restaurants, bottle shops</li>
+          <li><strong>Online &amp; events:</strong> takeaway cans, merchandise, festival presence</li>
+          <li><strong>Social:</strong> Instagram, Facebook, local groups for new releases</li>
+          <li><strong>Partnerships:</strong> food trucks, local businesses, surf/sports clubs</li>
+        </ul>
+      </div>
+      <div class="canvas-cell c-segments">
+        <div class="canvas-title">Customer Segments</div>
+        <ul>
+          <li><strong>Primary:</strong> 28–50yo professionals, tradies, coastal families in Rockingham, Port Kennedy, Warnbro, Baldivis</li>
+          <li><strong>Secondary:</strong> Visitors/tourists to Rockingham marine precinct</li>
+          <li><strong>B2B:</strong> Local hospitality venues seeking local-brewed keg supply</li>
+        </ul>
+      </div>
+      <div class="canvas-cell c-coststr">
+        <div class="canvas-title">Cost Structure</div>
+        <ul>
+          <li>Premises rent: $3–5K/month (industrial zone)</li>
+          <li>Staff wages: 2–4 FTE from Day 1</li>
+          <li>Ingredients: grain, hops, yeast per batch</li>
+          <li>Excise duty (ATO): ~$62/LAL on packaged beer</li>
+          <li>Insurance, compliance, accounting</li>
+          <li>Loan repayments on capital</li>
+        </ul>
+      </div>
+      <div class="canvas-cell c-revchan">
+        <div class="canvas-title">Revenue Streams</div>
+        <ul>
+          <li>Taproom pints: $12–16 each (~70% margin)</li>
+          <li>Growler fills &amp; takeaway cans</li>
+          <li>Wholesale kegs: $180–280/keg to trade</li>
+          <li>Merchandise (glasses, tees)</li>
+          <li>Events / private hire of taproom space</li>
+          <li>Beer tasting paddles &amp; experiences</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- P&L PROJECTIONS -->
+<section>
+  <div class="container">
+    <div class="section-label">05 — Financial Projections</div>
+    <h2>Indicative P&amp;L — Year 1 vs Year 3</h2>
+    <p style="margin-bottom:24px;">Based on a 500L batch system, ~2 brews/week, taproom open Thu–Sun initially. All figures AUD, approximate. Conservative Year 1 assumptions — profitability expected from Year 2 with growing taproom footfall.</p>
+
+    <div class="pnl-grid">
+      <div class="pnl-section">
+        <div class="pnl-header">Year 1 — Startup &amp; Establish</div>
+        <div class="pnl-row"><span class="pnl-label">Taproom revenue</span><span class="pnl-value pnl-pos">+$210,000</span></div>
+        <div class="pnl-row"><span class="pnl-label">Wholesale revenue</span><span class="pnl-value pnl-pos">+$40,000</span></div>
+        <div class="pnl-row"><span class="pnl-label">Events &amp; merch</span><span class="pnl-value pnl-pos">+$15,000</span></div>
+        <div class="pnl-row"><span class="pnl-label" style="font-weight:600">Gross Revenue</span><span class="pnl-value pnl-pos" style="font-weight:700">+$265,000</span></div>
+        <div class="pnl-row"><span class="pnl-label">COGS (ingredients, excise, packaging)</span><span class="pnl-value pnl-neg">−$90,000</span></div>
+        <div class="pnl-row"><span class="pnl-label">Gross Profit</span><span class="pnl-value pnl-neutral">$175,000 (66%)</span></div>
+        <div class="pnl-row"><span class="pnl-label">Rent &amp; outgoings</span><span class="pnl-value pnl-neg">−$52,000</span></div>
+        <div class="pnl-row"><span class="pnl-label">Wages (2.5 FTE)</span><span class="pnl-value pnl-neg">−$130,000</span></div>
+        <div class="pnl-row"><span class="pnl-label">Insurance, compliance, marketing</span><span class="pnl-value pnl-neg">−$28,000</span></div>
+        <div class="pnl-row"><span class="pnl-label">Loan repayments</span><span class="pnl-value pnl-neg">−$36,000</span></div>
+        <div class="pnl-row"><span class="pnl-label" style="font-weight:700">Net Result</span><span class="pnl-value pnl-neg" style="font-weight:700">−$71,000</span></div>
+      </div>
+
+      <div class="pnl-section">
+        <div class="pnl-header">Year 3 — Established &amp; Growing</div>
+        <div class="pnl-row"><span class="pnl-label">Taproom revenue</span><span class="pnl-value pnl-pos">+$380,000</span></div>
+        <div class="pnl-row"><span class="pnl-label">Wholesale revenue</span><span class="pnl-value pnl-pos">+$120,000</span></div>
+        <div class="pnl-row"><span class="pnl-label">Events &amp; merch</span><span class="pnl-value pnl-pos">+$35,000</span></div>
+        <div class="pnl-row"><span class="pnl-label" style="font-weight:600">Gross Revenue</span><span class="pnl-value pnl-pos" style="font-weight:700">+$535,000</span></div>
+        <div class="pnl-row"><span class="pnl-label">COGS (ingredients, excise, packaging)</span><span class="pnl-value pnl-neg">−$170,000</span></div>
+        <div class="pnl-row"><span class="pnl-label">Gross Profit</span><span class="pnl-value pnl-neutral">$365,000 (68%)</span></div>
+        <div class="pnl-row"><span class="pnl-label">Rent &amp; outgoings</span><span class="pnl-value pnl-neg">−$56,000</span></div>
+        <div class="pnl-row"><span class="pnl-label">Wages (4 FTE)</span><span class="pnl-value pnl-neg">−$210,000</span></div>
+        <div class="pnl-row"><span class="pnl-label">Insurance, compliance, marketing</span><span class="pnl-value pnl-neg">−$36,000</span></div>
+        <div class="pnl-row"><span class="pnl-label">Loan repayments</span><span class="pnl-value pnl-neg">−$36,000</span></div>
+        <div class="pnl-row"><span class="pnl-label" style="font-weight:700">Net Result</span><span class="pnl-value pnl-pos" style="font-weight:700">+$27,000</span></div>
+      </div>
+    </div>
+    <p style="margin-top:16px; font-size:12.5px; color:var(--mid);">These are directional estimates only, not financial advice. Engage a hospitality-sector accountant and build a detailed 3-year model with monthly cashflow before approaching any lender.</p>
+  </div>
+</section>
+
+<!-- SWOT -->
+<section>
+  <div class="container">
+    <div class="section-label">06 — Strategic Analysis</div>
+    <h2>SWOT Analysis</h2>
+    <div class="swot-grid">
+      <div class="swot-cell s-str">
+        <div class="swot-title"><span class="swot-dot"></span>Strengths</div>
+        <ul>
+          <li>First-mover: no craft brewery exists in Rockingham urban footprint</li>
+          <li>Large and growing local catchment (145,000+ residents in LGA)</li>
+          <li>Taproom model is the most capital-efficient and highest-margin</li>
+          <li>Founders with local roots and community connections — authentic story</li>
+          <li>Coastal/lifestyle setting suits craft beer brand identity</li>
+          <li>Small batch = agile, experimental, responsive to local taste</li>
+          <li>Multiple co-founders spread financial and operational load</li>
+        </ul>
+      </div>
+      <div class="swot-cell s-wk">
+        <div class="swot-title"><span class="swot-dot"></span>Weaknesses</div>
+        <ul>
+          <li>High upfront capital requirement (~$400–665K) with slow payback</li>
+          <li>Licensing timeline is long (12–18 months) in WA</li>
+          <li>Operating a business with friends carries relationship/governance risk</li>
+          <li>Brewing expertise may need to be contracted or hired — adds cost</li>
+          <li>Industrial/commercial lease in Rockingham can be tight on availability</li>
+          <li>No guaranteed foot traffic — marketing &amp; events are essential from Day 1</li>
+          <li>Year 1 is likely loss-making; requires sufficient working capital buffer</li>
+        </ul>
+      </div>
+      <div class="swot-cell s-opp">
+        <div class="swot-title"><span class="swot-dot"></span>Opportunities</div>
+        <ul>
+          <li>Rockingham population growth (Baldivis, Kwinana corridor) expands catchment</li>
+          <li>Tourism: Rockingham Marine Park, Penguin Island draw visitors seeking local experiences</li>
+          <li>B2B wholesale to Rockingham pubs and restaurants currently underserved</li>
+          <li>Government froze draught beer excise indexation until 2027 — cost relief</li>
+          <li>Events: beer festivals, Rockingham foreshore events, partnerships with city</li>
+          <li>Expansion to canned product and bottle shops once production stable</li>
+          <li>Grants via Invest &amp; Trade WA, City of Rockingham economic development</li>
+        </ul>
+      </div>
+      <div class="swot-cell s-thr">
+        <div class="swot-title"><span class="swot-dot"></span>Threats</div>
+        <ul>
+          <li>Strong Perth craft beer scene pulls discretionary spending northward</li>
+          <li>Established regional breweries (Mash, King Road) may enter Rockingham market</li>
+          <li>Rising ingredient costs (hops, grain) and energy pressures on margins</li>
+          <li>ATO's evolving excise definition of "beer" — potential higher duty on specialty styles</li>
+          <li>WA cost of living squeeze reducing discretionary pub/taproom spend</li>
+          <li>Founder conflict or burnout — co-founder dynamics can sink otherwise viable projects</li>
+          <li>Interest rate environment increases commercial loan servicing costs</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section>
+  <div class="container">
+    <div class="section-label">07 — Getting There</div>
+    <h2>Suggested Launch Timeline</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-month">Month 1–2</div>
+        <h4>Foundation &amp; Planning</h4>
+        <p>Form a company, draft a co-founder agreement (equity, roles, exit clauses), commission a professional business plan, engage a WA hospitality/liquor licensing lawyer, shortlist premises in Rockingham industrial zones.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-month">Month 2–4</div>
+        <h4>Premises &amp; Design</h4>
+        <p>Secure a lease (12-month minimum) with brewing and hospitality use explicitly permitted. Engage architect or designer for brewery layout. Pre-DA meeting with City of Rockingham council. Apply for ATO Excise Manufacturer Licence.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-month">Month 3–5</div>
+        <h4>Licensing Applications</h4>
+        <p>Lodge Development Approval with council. Lodge WA Producer's Licence with DLGSC concurrently. Begin RSA and manager training requirements. Appoint branding agency or designer.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-month">Month 4–8</div>
+        <h4>Fit-Out &amp; Equipment</h4>
+        <p>Building works begin post-DA approval. Order and commission brewing system (lead times can be 10–16 weeks for new, shorter for used). Install bar, coolroom, drains, electrics. Register food business with council.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-month">Month 8–11</div>
+        <h4>Test Brews &amp; Soft Launch</h4>
+        <p>First test brews once ATO licence confirmed. Staff hire and training. Occupancy permit sign-off. Growler fills and friends/family events to test systems. Social media ramp-up.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-month">Month 12–14</div>
+        <h4>Public Opening</h4>
+        <p>Taproom opens to the public with a minimum of 4–6 beers on tap. Launch event with local media. Begin approaching Rockingham venues for wholesale keg supply. First public events programme.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY DECISIONS -->
+<section>
+  <div class="container">
+    <div class="section-label">08 — Critical Decisions</div>
+    <h2>Make These Calls Early</h2>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap:16px;">
+
+      <div style="background:white; border:1px solid var(--rule); border-radius:4px; padding:20px;">
+        <h3 style="font-size:16px; margin-bottom:8px;">⚖️ Co-Founder Agreement</h3>
+        <p style="font-size:13px; color:var(--mid); margin:0;">Define equity split, roles (head brewer vs. GM vs. finance), salary draw policy, and exit clauses before signing anything else. More partnerships fail from governance gaps than from bad beer.</p>
+      </div>
+
+      <div style="background:white; border:1px solid var(--rule); border-radius:4px; padding:20px;">
+        <h3 style="font-size:16px; margin-bottom:8px;">📍 Location &amp; Zoning</h3>
+        <p style="font-size:13px; color:var(--mid); margin:0;">Brewing is light industrial. Hosting the public is hospitality. You need both permitted in your zone. The Rockingham industrial areas around Dixon Road or Millar Road are worth investigating alongside the commercial foreshore strip.</p>
+      </div>
+
+      <div style="background:white; border:1px solid var(--rule); border-radius:4px; padding:20px;">
+        <h3 style="font-size:16px; margin-bottom:8px;">🍺 Brewing Expertise</h3>
+        <p style="font-size:13px; color:var(--mid); margin:0;">Do any co-founders have commercial brewing experience? If not, budget for a consultant brewer for the first 6 months, or hire a head brewer (adds ~$70–90K to wages). Undercapitalising this is a common failure mode.</p>
+      </div>
+
+      <div style="background:white; border:1px solid var(--rule); border-radius:4px; padding:20px;">
+        <h3 style="font-size:16px; margin-bottom:8px;">📏 Scale &amp; Phasing</h3>
+        <p style="font-size:13px; color:var(--mid); margin:0;">Start at 500L, build for 1000L. Buy used equipment where possible (~30% CapEx saving). Lease a canning line rather than buy. Phase the coldroom and packaging expansion into Year 2.</p>
+      </div>
+
+      <div style="background:white; border:1px solid var(--rule); border-radius:4px; padding:20px;">
+        <h3 style="font-size:16px; margin-bottom:8px;">🧾 Excise Compliance</h3>
+        <p style="font-size:13px; color:var(--mid); margin:0;">ATO excise on beer is ~$62/LAL for packaged beer. On a 500L batch at 5% ABV, expect ~$1,160 excise per brew. Model this accurately — it's a significant cost that doesn't care whether you're busy or not.</p>
+      </div>
+
+      <div style="background:white; border:1px solid var(--rule); border-radius:4px; padding:20px;">
+        <h3 style="font-size:16px; margin-bottom:8px;">💰 Funding &amp; Runway</h3>
+        <p style="font-size:13px; color:var(--mid); margin:0;">Target 18 months of operating costs in reserve at opening. Many breweries that fail do so in months 18–30 when enthusiasm is high but cash is thin. Raise more than you think you need.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="report-footer">
+  <strong>Rockingham Brewery Feasibility · June 2026</strong> &nbsp;|&nbsp; For planning purposes only — not legal or financial advice. Consult a WA liquor licensing specialist, commercial accountant, and business lawyer before committing capital.
+</footer>
+
+</body>
+</html>
